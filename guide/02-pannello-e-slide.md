@@ -1,110 +1,175 @@
-# DisplayPi
-## Guida rapida 02 — Pannello di amministrazione e pubblicazione
+[← Torna alle guide](../README.md) · [01 · Prima accensione](01-primo-avvio.md)
 
-**Tempo indicativo** 5 minuti per creare la prima sequenza.
+<img src="images/displaypi-logo.png" alt="DisplayPi Studio" width="300">
 
-### 1. Accedi al pannello
+# 02 · Pannello di amministrazione e slide
 
-Utilizza il telefono, il tablet o il computer collegato alla rete Wi-Fi `DisplayPi`. Apri `http://192.168.4.1:4173/admin` e inserisci le tue credenziali. Il PIN iniziale è `1234` per l'utente `displaypi`. Puoi cambiare il PIN e la password Wi-Fi da **Impostazioni → Accesso e rete Wi-Fi**.
+Questa guida ti accompagna dalla prima composizione alla pubblicazione di una sequenza sul televisore.
 
-Il pannello è organizzato in tre aree:
+## Indice
 
-- **Contenuti della slide** a sinistra, per aggiungere e selezionare i riquadri.
-- **Slide e composizione** al centro, per organizzare la sequenza e vedere il risultato.
-- **Proprietà** a destra, per modificare l'elemento selezionato.
+1. [Conosci il pannello](#1-conosci-il-pannello)
+2. [Crea e organizza le slide](#2-crea-e-organizza-le-slide)
+3. [Aggiungi e modifica i contenuti](#3-aggiungi-e-modifica-i-contenuti)
+4. [Configura formato e adattamento](#4-configura-formato-e-adattamento)
+5. [Controlla l'anteprima](#5-controlla-lanteprima)
+6. [Pubblica sul televisore](#6-pubblica-sul-televisore)
+7. [Prova guidata con tre slide](#7-prova-guidata-con-tre-slide)
+8. [Bozze e problemi comuni](#8-bozze-e-problemi-comuni)
 
-### 2. Crea una slide
+## 1. Conosci il pannello
 
-1. Nella sezione **Slide**, premi **Aggiungi slide**.
-2. Inserisci un nome riconoscibile, ad esempio Promozioni.
-3. Imposta la **Durata (s)**, cioè il tempo in cui la slide rimarrà sul televisore.
-4. Mantieni selezionata la casella **Attiva** per includerla nella sequenza.
+Collegati alla rete Wi-Fi `DisplayPi` e apri l'app Android oppure `http://192.168.4.1:4173/admin`. Se è il primo accesso, usa l'utente `displaypi` e il PIN `1234`. Trovi i passaggi completi nella [guida 01](01-primo-avvio.md).
 
-Puoi impostare una durata da 1 a 3600 secondi. Se il campo rimane vuoto, viene utilizzata la durata predefinita del progetto, inizialmente 12 secondi. Puoi cambiarla in **Impostazioni**.
+![Pannello di amministrazione con area contenuti, sequenza di slide, editor e proprietà del testo](images/pannello-editor.png)
 
-### 3. Aggiungi i contenuti
+*Esempio reale del pannello con tre slide dimostrative.*
 
-Scegli una delle opzioni nella sezione **Aggiungi**.
+| Area | Funzione |
+| --- | --- |
+| Contenuti della slide (sinistra) | Seleziona un riquadro esistente oppure aggiungi testo, immagine, orologio o meteo. |
+| Slide e composizione (centro) | Organizza le slide, regola i tempi e vedi la composizione. |
+| Proprietà (destra) | Modifica l'elemento selezionato, la posizione, la dimensione, la tipografia e l'aspetto. |
+| Barra superiore | Accedi a **Impostazioni**, apri la **Vista TV** oppure premi **Pubblica**. |
 
-| Contenuto | Cosa puoi fare |
-|---|---|
-| Testo | Scrivere messaggi informativi o pubblicitari. |
-| Immagine | Caricare fotografie, locandine e immagini promozionali. |
-| Orologio | Visualizzare l'ora locale aggiornata automaticamente. |
-| Meteo | Mostrare condizioni attuali e previsioni di domani. |
+Sul telefono le aree sono disposte in verticale. Scorri la pagina per raggiungere la composizione e le proprietà.
 
-Seleziona un riquadro per personalizzarlo. Trascinalo per spostarlo e usa l'angolo del riquadro per ridimensionarlo. Puoi anche inserire valori precisi di posizione, larghezza e altezza nelle **Proprietà**.
+## 2. Crea e organizza le slide
 
-Per i testi puoi modificare font, grandezza, colore, allineamento e sfondo. Per le immagini puoi scegliere se riempire il riquadro o mostrarle interamente. DisplayPi ottimizza le immagini per la visualizzazione e conserva l'originale.
+Nella sezione **Slide**, premi **Aggiungi slide**. La nuova slide viene selezionata e puoi cominciare a comporla.
 
-### 4. Crea contenuti con l'intelligenza artificiale
+![Controlli della sequenza con tre slide, nome, durata, attivazione, frecce di ordinamento, duplicazione e rimozione](images/strumenti-slide.png)
 
-1. Seleziona un riquadro di testo o immagine, oppure premi **Crea con AI**.
-2. Scegli il tipo di contenuto e scrivi la tua idea.
-3. DisplayPi calcola le dimensioni, le proporzioni o il limite di caratteri e prepara il prompt automaticamente.
-4. Scegli una modalità AI.
+1. Inserisci un **Nome slide**, per esempio `Orari di apertura`.
+2. Imposta **Durata (s)** per determinare quanti secondi resterà sullo schermo.
+3. Mantieni la casella **Attiva** selezionata per inserire la slide nella riproduzione.
+4. Ripeti per ogni schermata da creare.
 
-| Modalità | Come funziona |
-|---|---|
-| **AI del dispositivo** | Prima scelta per i testi sui dispositivi compatibili. Il modello lavora localmente, senza chiave API. |
-| **AI tramite API** | Consente di generare testi e immagini, ritoccare fotografie e trasformarle in stile cartone animato. Richiede una chiave API del fornitore e Internet. |
+| Controllo | Effetto |
+| --- | --- |
+| Aggiungi slide | Crea una nuova composizione. |
+| Anteprima | Riproduce la sequenza della bozza. |
+| Freccia sinistra / destra | Sposta la slide selezionata indietro o avanti nell'ordine. |
+| Duplica slide (icona ▣) | Crea una copia da riutilizzare e personalizzare. |
+| Elimina slide (×) | Rimuove la slide dalla bozza. La sequenza conserva almeno una schermata. |
+| Attiva | Include la slide nella riproduzione. Disattivandola puoi conservarla per un utilizzo futuro. |
 
-Per usare le API seleziona Gemini oppure OpenAI e apri **Configura chiavi e modelli**. Inserisci la tua chiave, salvala e premi **Genera anteprima**.
+Puoi impostare durate da 1 a 3600 secondi. Lasciando il campo vuoto viene utilizzata la durata predefinita del progetto, inizialmente 12 secondi. Per cambiarla apri **Impostazioni → Durata predefinita delle slide (secondi)**.
 
-Controlla il risultato e premi **Usa contenuto** per inserirlo nella slide. Per le modifiche fotografiche puoi caricare fino a tre immagini di riferimento. Se hai già ottenuto un risultato altrove, puoi inserirlo tramite **Importa un risultato esistente**.
+Il riepilogo sopra le miniature mostra quante slide sono attive e la durata complessiva di un ciclo. Con tre slide da 12, 18 e 15 secondi il ciclo dura 45 secondi.
 
-#### AI locale su Android
+## 3. Aggiungi e modifica i contenuti
 
-Scarica l'app DisplayPi per Android dal collegamento presente nel pannello e installala. Al primo avvio, l'app 0.4 propone l'indirizzo dell'hotspot e il PIN iniziale già compilati. Se Google Play Protect propone di analizzare l'APK, lascia completare la scansione prima dell'installazione.
+Nella sezione **Aggiungi** scegli il tipo di riquadro da inserire.
 
-DisplayPi verifica automaticamente se Gemini Nano è disponibile sul telefono. Al primo utilizzo potrebbe essere necessario scaricare il modello. Se il dispositivo risulta incompatibile, viene proposta la modalità API.
+### Testo
 
-### 5. Configura il meteo (facoltativo)
+1. Premi **Testo**.
+2. Seleziona il nuovo riquadro nella composizione o dall'elenco dei contenuti.
+3. Nelle **Proprietà** scrivi il messaggio nel campo **Testo**.
+4. Scegli font, grandezza, colore, allineamento e grassetto. Puoi regolare anche sfondo, margini interni e angoli del riquadro.
 
-1. Seleziona **Aggiungi → Meteo** nella slide.
-2. Scegli se mostrare il meteo attuale, le previsioni di domani oppure entrambi.
-3. Premi **Cambia località** per cercare la città desiderata, selezionala e premi **Applica**.
-4. Usa **Aggiungi alle altre slide** se vuoi ripetere il riquadro nelle schermate che non contengono già il meteo.
+Il contatore mostra quanti caratteri hai scritto e la capienza stimata in base alle dimensioni e al font. Se il messaggio risulta troppo lungo, ingrandisci il riquadro, riduci la grandezza del font oppure abbrevia il testo.
 
-Roma è la località iniziale. Le previsioni si aggiornano ogni dieci minuti tramite Open-Meteo. I dati precedenti rimangono disponibili quando manca Internet. Il servizio pubblico è gratuito per uso non commerciale. [Condizioni Open-Meteo](https://open-meteo.com/en/terms)
+Il **Limite caratteri AI** consente di fissare un massimo per i testi generati. Per scrivere, riscrivere o accorciare un messaggio con l'intelligenza artificiale premi **Crea testo con AI**. Consulta la [guida dedicata](03-ai-e-meteo.md).
 
-### 6. Organizza e pubblica
+### Fotografie e immagini
 
-- Usa le frecce nella sezione **Slide** per cambiare l'ordine di visualizzazione.
-- Usa **Duplica slide** per partire da una composizione esistente.
-- Disattiva temporaneamente una slide togliendo il segno da **Attiva**.
-- Premi **Anteprima** per provare la sequenza, mettere in pausa o passare alla slide precedente/successiva.
+![Editor con un riquadro fotografia selezionato e i controlli di caricamento e adattamento](images/pannello-immagine.png)
 
-Quando il risultato è pronto, premi **Pubblica** in alto a destra.
+*Esempio con fotografia del dispositivo e dati meteo dimostrativi.*
 
-Il televisore si aggiorna automaticamente e riproduce le sole slide attive nell'ordine stabilito, ripartendo dall'inizio al termine del ciclo. Le modifiche non ancora pubblicate rimangono nella bozza del pannello.
+1. Premi **Immagine** e seleziona il riquadro aggiunto.
+2. Da **Carica fotografia** scegli un file JPEG, PNG o WebP dal telefono o computer.
+3. DisplayPi ottimizza la fotografia per le dimensioni del riquadro e conserva l'originale. Il collegamento **Apri foto originale** permette di rivederla.
+4. In **Adattamento** scegli **Riempi riquadro** per occupare tutto lo spazio (con eventuale ritaglio) oppure **Mostra intera** per conservare l'intera immagine.
+5. Per generare una nuova immagine, ritoccare la fotografia, cambiarne lo sfondo o trasformarla in cartone animato premi **Crea o ritocca con AI**.
+
+### Orologio
+
+Premi **Orologio**, seleziona il riquadro e regola posizione, font, grandezza e colore come per un testo. L'ora si aggiorna automaticamente e segue l'orario locale del dispositivo che visualizza la pagina. Sul televisore corrisponde all'orario del Raspberry.
+
+### Meteo
+
+Premi **Meteo** e scegli nelle proprietà quali informazioni mostrare. Puoi usare le condizioni attuali, le previsioni di domani oppure entrambe, e impostare una località condivisa dalle slide. La [guida 03](03-ai-e-meteo.md#meteo) spiega come configurarlo.
+
+### Sposta, ridimensiona e sovrapponi gli elementi
+
+- Trascina un riquadro nella composizione per spostarlo.
+- Usa la maniglia nell'angolo inferiore destro del riquadro selezionato per ridimensionarlo.
+- Per una posizione precisa, usa **X (px)**, **Y (px)**, **Larghezza** e **Altezza** nelle proprietà.
+- Usa **Avanti** e **Indietro** nelle proprietà per cambiare l'ordine dei livelli quando due elementi si sovrappongono.
+- Attiva **Griglia** nella barra sopra la composizione per visualizzare un riferimento di allineamento.
+- Usa le frecce **Annulla** e **Ripristina** per correggere le modifiche della bozza.
+
+## 4. Configura formato e adattamento
+
+Apri **Impostazioni** dalla barra superiore.
+
+<p align="center"><img src="images/impostazioni-schermo.png" alt="Dialogo impostazioni con formato, dimensioni, adattamento e profilo HDMI" width="500"></p>
+
+Il **Formato pagina** è la superficie su cui posizioni i riquadri. Puoi scegliere fra Full HD, HD, 4:3, verticale e un formato personalizzato. Se cambi le dimensioni, DisplayPi adatta proporzionalmente le posizioni e le dimensioni dei riquadri.
+
+L'**Adattamento alla TV** regola come la composizione viene disegnata sulla superficie effettiva del televisore.
+
+| Modalità | Risultato |
+| --- | --- |
+| Mantieni proporzioni, pagina intera | Visualizza interamente il progetto e conserva le proporzioni. Può lasciare bande ai lati o sopra e sotto. |
+| Riempi lo schermo | Mantiene le proporzioni e riempie la superficie, con possibile ritaglio dei bordi. |
+| Adatta entrambe le dimensioni | Occupa la superficie disponibile ridimensionando indipendentemente larghezza e altezza. |
+
+Il profilo **Uscita HDMI** riguarda la risoluzione fisica sul Raspberry. La modalità automatica è prevista per il rilevamento del televisore. Le modalità manuali HD e Full HD dipendono dai formati supportati dallo schermo. Il cambio di risoluzione sul televisore fisico resta da collaudare.
+
+Premi **Applica**. Tutte le impostazioni del progetto saranno pubblicate al successivo comando **Pubblica**. PIN e password Wi-Fi, gestiti nella rispettiva sezione, si salvano invece con i loro pulsanti dedicati.
+
+## 5. Controlla l'anteprima
+
+Premi **Anteprima** nella sezione Slide per riprodurre le schermate attive della bozza.
+
+![Anteprima della sequenza con posizione della slide, durata, pausa e frecce per il cambio manuale](images/anteprima-sequenza.png)
+
+- Usa **Pausa** per esaminare una schermata e **Riprendi** per continuare.
+- Usa le frecce per controllare la slide precedente o successiva.
+- Verifica che il testo sia leggibile a distanza, che le immagini abbiano il ritaglio desiderato e che il tempo sia sufficiente per leggere ogni schermata.
+
+Chiudi l'anteprima con × per correggere eventuali dettagli nell'editor.
+
+## 6. Pubblica sul televisore
+
+1. Controlla le miniature e assicurati che le slide da mostrare siano **Attive**.
+2. Premi **Pubblica** in alto a destra.
+3. Il messaggio **Sequenza pubblicata** conferma il salvataggio.
+4. Apri **Vista TV** per controllare il contenuto pubblicato oppure osserva il televisore collegato al Raspberry.
+
+![Pagina TV a schermo intero, con testo e orologio e senza comandi dell'editor](images/vista-tv.png)
+
+Il player riproduce le sole slide attive con i tempi impostati e riparte dalla prima alla fine del ciclo. Una sequenza pubblicata rimane memorizzata sul Raspberry e viene caricata anche dopo il riavvio. Il player locale controlla periodicamente le nuove pubblicazioni, quindi l'aggiornamento arriva dopo pochi secondi.
+
+## 7. Prova guidata con tre slide
+
+Ecco una sequenza di esempio per la prima prova.
+
+| Slide | Durata | Contenuto |
+| --- | ---: | --- |
+| Benvenuti | 12 s | Titolo grande, sottotitolo, orologio |
+| Orari di apertura | 18 s | Orari settimanali in testo leggibile |
+| Informazioni e meteo | 15 s | Riquadro meteo, foto e breve messaggio |
+
+Crea la prima slide, duplicala per impostare la seconda e aggiungi la terza. Personalizza ogni riquadro, controlla il riepilogo del ciclo di 45 secondi, poi visualizza l'anteprima e pubblica.
+
+## 8. Bozze e problemi comuni
+
+Mentre lavori, DisplayPi conserva la bozza nel browser. La scritta **Bozza da pubblicare** indica che le modifiche sono ancora da rendere visibili sul televisore. Se lavori da altri dispositivi contemporaneamente, potrebbe comparire un conflitto fra una bozza e una nuova pubblicazione. Puoi recuperare la bozza oppure scegliere di usare la versione pubblicata. Controlla sempre il risultato prima di pubblicare nuovamente.
+
+| Problema | Soluzione |
+| --- | --- |
+| Testo tagliato | Riduci grandezza o numero di caratteri, oppure aumenta l'altezza del riquadro. |
+| Fotografia tagliata | Scegli **Mostra intera** nell'adattamento immagine. |
+| Una slide non viene riprodotta | Selezionala, attiva la casella e pubblica. |
+| Una slide passa troppo rapidamente | Aumenta **Durata (s)** e pubblica. |
+| Lo schermo è nero | Controlla che almeno una slide sia attiva e contenga elementi visibili. |
+| Le modifiche compaiono solo nell'editor | Premi **Pubblica**. |
 
 ---
 
-## Appendice — Dispositivi compatibili con l'AI locale
-
-Elenco di riferimento verificato il **22 dicembre 2026** per l'accesso diretto al modello Gemini Nano tramite ML Kit. Le varianti disponibili per ciascun modello possono dipendere dalla versione di Android, dalla memoria e dagli aggiornamenti di AICore.
-
-| Marca | Modelli riportati nell'elenco ufficiale |
-|---|---|
-| Google | Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold; Pixel 10, 10 Pro, 10 Pro XL, 10 Pro Fold; Pixel 11, 11 Pro, 11 Pro XL, 11 Pro Fold |
-| Honor | 600 Pro, Magic 7, Magic 7 Pro, Porsche Design Magic 7 RSR, Magic 8 Pro, Magic V5, Magic V6, MagicPad 4 |
-| iQOO | 13, 15 |
-| Lenovo | Idea Tab Pro Gen 2, Legion Tab Gen 5 (8,8″), Yoga Tab Plus Gen 2 |
-| Motorola | Edge 70 Pro, Edge 70 Pro+, Razr 60 Ultra, Razr Ultra 2025, Razr Fold, Signature |
-| OnePlus | 13, 13s, 15, 15R, Pad 3 |
-| OPPO | Find N5, N6; Find X8, X8 Pro; Find X9, X9 Pro, X9s, X9 Ultra; Find X10, X10 Pro Max; Reno 14 Pro 5G, Reno 15 Pro 5G, Reno 15 Pro Mini 5G, Reno 15 Pro Max 5G, Reno 16 Pro 5G |
-| POCO | F7 Ultra, F8 Pro, F8 Ultra, F9 Pro, X7 Pro, X8 Pro, X8 Pro Max |
-| realme | GT 7, GT 7T, GT 7 Pro, GT 8 Pro |
-| Redmi | Turbo 5 |
-| Samsung | Galaxy S25, S25+, S25 Edge, S25 Ultra; Galaxy S26, S26+, S26 FE, S26 Ultra; Galaxy Tab S12+, Tab S12 Ultra; Galaxy Z Flip7, Z Flip8, Z Fold7, Z Fold8, Z Fold8 Ultra, Z TriFold |
-| Sharp | AQUOS R11 |
-| Sony | Xperia 1 VIII |
-| vivo | T4 Ultra, X200 FE, X200, X200 Pro, X200T, X300, X300 FE, X300 Pro, X300 Ultra, X500 Pro, X500 Pro Max, X Fold3 Pro, X Fold5, X Fold6 |
-| Xiaomi | Leitzphone powered by Xiaomi, 15, 15T, 15T Pro, 15 Ultra, 17, 17T, 17T Pro, 17 Ultra, Pad Mini |
-
-Google elenca inoltre Acer Googlebook 14, ASUS Googlebook 14, Dell XPS Googlebook, HP Googlebook 14 e Lenovo Googlebook 15 per l'accesso diretto al modello. La disponibilità della funzione in DisplayPi va verificata sul dispositivo.
-
-Il Samsung Galaxy S21 non figura nell'elenco. Il pannello DisplayPi resta accessibile via browser e la modalità AI tramite API è disponibile anche sui telefoni privi di Gemini Nano.
-
-**Fonti e verifica di compatibilità** — [Elenco ufficiale Google ML Kit, sezione Custom generation and agent device support](https://developers.google.com/ml-kit/genai/) · [Guida Play Protect](https://support.google.com/android/answer/2812853?hl=it)
+**Passaggio successivo** · [03 · Crea contenuti con AI e meteo](03-ai-e-meteo.md)
