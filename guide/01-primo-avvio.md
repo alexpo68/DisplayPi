@@ -6,7 +6,7 @@
 
 Questa guida è per chi riceve un DisplayPi con Raspberry Pi 3 e microSD già preparata. Segui i passaggi in ordine per collegare il televisore, accedere dal telefono e pubblicare il tuo primo contenuto. Tempo indicativo, 5–10 minuti.
 
-> Il software è in fase di collaudo. L'avvio automatico e l'hotspot sono stati verificati sul Raspberry. Il rilevamento della risoluzione di un televisore fisico deve ancora essere confermato.
+> Il software è in fase di collaudo. L'avvio automatico in Full HD su un televisore Sony, il passaggio a HD, il ritorno alla risoluzione automatica e il collegamento Wi-Fi con un Samsung Galaxy S21 sono stati verificati sul Raspberry. Le prove con altri schermi e telefoni completano il collaudo.
 
 ## Indice
 
@@ -156,7 +156,7 @@ Il Raspberry Pi 3 non dispone di un orologio hardware con batteria integrata. Se
 | Il televisore mostra "Nessun segnale" | Controlla l'ingresso HDMI, il cavo e l'alimentazione del Raspberry. Accendi lo schermo prima del primo avvio. |
 | La rete `DisplayPi` non compare | Attendi l'avvio, verifica l'alimentazione e aggiorna l'elenco delle reti Wi-Fi. |
 | Il telefono segnala assenza di Internet | Resta connesso alla rete DisplayPi e usa l'indirizzo locale del pannello. |
-| Il pannello non si apre | Verifica di essere sulla rete corretta e che l'indirizzo includa la porta `4173`. |
+| Il pannello o l'app indicano connessione rifiutata | Verifica di essere sulla rete corretta. L'indirizzo del server è `http://192.168.4.1:4173`, con la porta `4173`. |
 | Il PIN non funziona | Usa il PIN eventualmente modificato, con utente `displaypi`. Il PIN iniziale vale per la configurazione di fabbrica. |
 | Il televisore continua a mostrare una slide precedente | Controlla che la slide sia attiva e premi **Pubblica** dall'editor. |
 | Il Raspberry si riavvia o appare lento | Controlla l'alimentatore e il cavo micro-USB. Se necessario, chiedi all'installatore di verificare eventuali sottotensioni. |

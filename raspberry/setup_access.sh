@@ -28,5 +28,10 @@ fi
 
 [ "$(nmcli -g 802-11-wireless.mode,802-11-wireless.ssid connection show DisplayPi)" = "ap
 DisplayPi" ]
+# Use the WPA2/AES profile verified on the Pi 3 with an Android S21,
+# with optional management-frame protection disabled for compatibility.
+nmcli connection modify DisplayPi 802-11-wireless.band bg 802-11-wireless.channel 6 \
+    wifi-sec.key-mgmt wpa-psk wifi-sec.proto rsn wifi-sec.auth-alg open \
+    wifi-sec.pairwise ccmp wifi-sec.group ccmp wifi-sec.pmf 1
 nmcli radio wifi on
 nmcli --wait 25 connection up DisplayPi

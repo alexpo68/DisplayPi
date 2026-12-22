@@ -118,7 +118,7 @@ L'**Adattamento alla TV** regola come la composizione viene disegnata sulla supe
 | Riempi lo schermo | Mantiene le proporzioni e riempie la superficie, con possibile ritaglio dei bordi. |
 | Adatta entrambe le dimensioni | Occupa la superficie disponibile ridimensionando indipendentemente larghezza e altezza. |
 
-Il profilo **Uscita HDMI** riguarda la risoluzione fisica sul Raspberry. La modalità automatica è prevista per il rilevamento del televisore. Le modalità manuali HD e Full HD dipendono dai formati supportati dallo schermo. Il cambio di risoluzione sul televisore fisico resta da collaudare.
+Il profilo **Uscita HDMI** riguarda la risoluzione fisica sul Raspberry. La modalità automatica rileva le risoluzioni offerte dal televisore. Le modalità manuali HD e Full HD dipendono dai formati supportati dallo schermo. Il passaggio a HD e il ritorno alla risoluzione automatica Full HD sono stati verificati sul televisore usato per il collaudo.
 
 Premi **Applica**. Tutte le impostazioni del progetto saranno pubblicate al successivo comando **Pubblica**. PIN e password Wi-Fi, gestiti nella rispettiva sezione, si salvano invece con i loro pulsanti dedicati.
 

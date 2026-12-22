@@ -23,12 +23,12 @@ Questa guida è destinata a chi prepara i Raspberry Pi da distribuire. Descrive 
 
 <p align="center"><img src="images/displaypi-case.png" alt="Prototipo hardware DisplayPi nel case personalizzato" width="500"></p>
 
-La prima installazione è stata eseguita sul Raspberry Pi 3 Model B Rev. 1.2 con Raspberry Pi OS Lite a 32 bit (Debian 13 Trixie). L'interfaccia è locale, con server HTTP Python e player Chromium in modalità kiosk. Si utilizzano Xorg e il gestore finestre minimale Matchbox per il rendering grafico.
+La prima installazione è stata eseguita sul Raspberry Pi 3 Model B Rev. 1.2 con Raspberry Pi OS Lite a 32 bit (Debian 13 Trixie). L'interfaccia è locale, con server HTTP Python e player Chromium in modalità kiosk. Il collaudo HDMI ha richiesto il passaggio a Cage Wayland per risolvere un problema di schermo nero con Xorg su questo modello.
 
 ```mermaid
 flowchart TD
     BOOT["Raspberry Pi OS Lite"] --> SERVICE["displaypi.service · Python"]
-    BOOT --> KIOSK["displaypi-kiosk.service · Chromium + Xorg"]
+    BOOT --> KIOSK["displaypi-kiosk.service · Chromium + Cage Wayland"]
     BOOT --> AP["NetworkManager · hotspot DisplayPi"]
     KIOSK -->|localhost:4173/display| SERVICE
     SERVICE <--> DATA["/var/lib/displaypi · dati e asset"]
@@ -46,8 +46,8 @@ flowchart TD
 | Hardware verificato | Raspberry Pi 3 Model B, microSD da 16 GB, Ethernet / Wi-Fi integrato |
 | Sistema operativo | Raspberry Pi OS Lite 32 bit, Debian 13 Trixie |
 | Server | Python 3, libreria standard, porta HTTP 4173 |
-| Kiosk | Chromium, Xorg, Matchbox, avvio systemd dedicato |
-| Rete | NetworkManager, hotspot WPA2 `DisplayPi` su `192.168.4.1/24` |
+| Kiosk | Chromium nativo Wayland, Cage, avvio systemd dedicato |
+| Rete | NetworkManager, hotspot WPA2/AES `DisplayPi` su `192.168.4.1/24` |
 | App | DisplayPi Android 0.4, Android 8 o successivi |
 
 Nel collaudo iniziale con il player attivo e una slide di benvenuto, sono stati misurati circa 3,4 GB occupati su disco e circa 590 MB di RAM disponibile. Le risorse effettive variano con immagini e composizioni.
@@ -83,9 +83,7 @@ Installa Chromium e i componenti grafici necessari. Il sistema Lite include già
 ```sh
 sudo apt-get update
 sudo apt-get install --no-install-recommends \
-  chromium xserver-xorg-core xserver-xorg-input-libinput \
-  xinit x11-xserver-utils xserver-xorg-legacy \
-  fonts-liberation matchbox-window-manager dnsmasq-base
+  chromium cage wlr-randr fonts-liberation dnsmasq-base
 ```
 
 Al termine, torna al terminale del Mac con `exit`.
@@ -123,7 +121,7 @@ I contenuti pubblicati, le fotografie, la configurazione AI e il PIN personalizz
 
 ## 5. Attiva i servizi e l'hotspot
 
-Installa i due servizi systemd e configura l'accesso assistito dal pannello. Il comando `setup_access.sh` installa l'helper privilegiato per modificare soltanto la password Wi-Fi del profilo `DisplayPi` e crea l'hotspot con i valori iniziali. Se il profilo `DisplayPi` è già presente, lo conserva.
+Installa i due servizi systemd, la configurazione video e l'accesso assistito dal pannello. Il comando `setup_access.sh` installa l'helper privilegiato per modificare soltanto la password Wi-Fi del profilo `DisplayPi` e crea l'hotspot con i valori iniziali. Se il profilo `DisplayPi` è già presente, conserva la password. Applica il profilo WPA2/AES sul canale 6 con PMF disattivata, autorizzato per la compatibilità verificata con un Samsung Galaxy S21. Il comando `setup_video.sh` configura il kiosk senza puntatore e disattiva la proposta di traduzione di Chromium.
 
 ```sh
 sudo install -m 644 /opt/displaypi/raspberry/displaypi.service \
@@ -131,6 +129,7 @@ sudo install -m 644 /opt/displaypi/raspberry/displaypi.service \
 sudo install -m 644 /opt/displaypi/raspberry/displaypi-kiosk.service \
   /etc/systemd/system/displaypi-kiosk.service
 sudo /bin/sh /opt/displaypi/raspberry/setup_access.sh
+sudo /bin/sh /opt/displaypi/raspberry/setup_video.sh
 sudo systemctl daemon-reload
 sudo systemctl enable --now displaypi.service displaypi-kiosk.service
 ```
@@ -176,14 +175,15 @@ La pagina TV deve essere accessibile localmente su `http://127.0.0.1:4173/displa
 
 ```sh
 cat /sys/class/drm/card0-HDMI-A-1/status
-DISPLAY=:0 xrandr --query
+kmsprint
+XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0 wlr-randr
 journalctl -u displaypi.service -n 50 --no-pager
 journalctl -u displaypi-kiosk.service -n 50 --no-pager
 vcgencmd get_throttled
 vcgencmd measure_temp
 ```
 
-Il nome del connettore può variare in base al sistema. `xrandr` elenca le risoluzioni effettivamente offerte dal display. `vcgencmd get_throttled` permette di individuare eventi di sottotensione e limitazione delle prestazioni. Un valore `0x0` indica l'assenza dei flag di limitazione. [Riferimento ufficiale vcgencmd](https://www.raspberrypi.com/documentation/computers/os.html#get-throttled)
+Il nome del connettore e del socket Wayland può variare in base al sistema. `wlr-randr` elenca le risoluzioni effettivamente offerte dal display e `kmsprint` mostra l'uscita attualmente attiva. `vcgencmd get_throttled` permette di individuare eventi di sottotensione e limitazione delle prestazioni. Un valore `0x0` indica l'assenza dei flag di limitazione. [Riferimento ufficiale vcgencmd](https://www.raspberrypi.com/documentation/computers/os.html#get-throttled)
 
 Per riavviare il Raspberry in modo ordinato:
 
@@ -248,7 +248,7 @@ L'APK risultante è `android/DisplayPi-Android.apk`. Il sorgente e l'APK già co
 
 ## 8. Aggiorna un dispositivo già installato
 
-Il prototipo prevede l'aggiornamento tecnico tramite SSH. Scarica la nuova versione dal repository, prepara l'archivio selezionato al [passaggio 4](#4-trasferisci-displaypi) e trasferiscilo al Raspberry. Ripeti l'estrazione in `/opt/displaypi`, l'installazione dei servizi e il comando `setup_access.sh` se sono cambiati i componenti di accesso. Effettua l'aggiornamento tramite Ethernet perché la riattivazione dell'hotspot può interrompere brevemente il Wi-Fi.
+Il prototipo prevede l'aggiornamento tecnico tramite SSH. Scarica la nuova versione dal repository, prepara l'archivio selezionato al [passaggio 4](#4-trasferisci-displaypi) e trasferiscilo al Raspberry. Ripeti l'estrazione in `/opt/displaypi` e l'installazione dei servizi. Esegui `setup_access.sh` e `setup_video.sh` se sono cambiate le rispettive configurazioni. Effettua l'aggiornamento tramite Ethernet perché la riattivazione dell'hotspot può interrompere brevemente il Wi-Fi.
 
 Dopo un aggiornamento del codice, ricarica systemd e riavvia i servizi:
 
@@ -267,10 +267,13 @@ La directory `/var/lib/displaypi` conserva le slide e le configurazioni dell'ute
 | --- | --- |
 | Raspberry Pi OS Lite 32 bit e SSH | Eseguita |
 | Pannello, download APK e autenticazione PIN | Eseguita tramite LAN |
-| Avvio automatico dopo reboot | Eseguita con HDMI scollegato |
-| Player a schermo intero e puntatore nascosto | Verificato con display virtuale Xorg |
-| Hotspot e salvataggio password Wi-Fi iniziale | Verificati sul Raspberry |
+| Avvio automatico dopo reboot | Eseguito con televisore collegato e Cage Wayland |
+| Player a schermo intero | Confermato su televisore Sony Full HD |
+| Puntatore e finestre di traduzione | Assenza confermata sul televisore dopo la configurazione del kiosk |
+| Cambio risoluzione HDMI dal pannello | Passaggio a 1280 × 720 e ritorno automatico a 1920 × 1080 verificati |
+| Hotspot e salvataggio password Wi-Fi iniziale | Verificati anche con un Samsung Galaxy S21 |
 | Cambio PIN e salvataggio in directory dati | Verificato sul Raspberry |
+| Accesso dall'app Android mediante hotspot | Confermato con un Samsung Galaxy S21 e indirizzo `http://192.168.4.1:4173` |
 | APK Android 0.4 compilato e scaricabile | Eseguita, prova sul telefono ancora prevista |
 
 ### Prove da eseguire sul dispositivo destinato all'utente

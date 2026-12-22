@@ -49,7 +49,7 @@ Nell'app Android l'indirizzo e il PIN iniziale sono già precompilati. Dopo l'ac
 
 ## Stato del progetto
 
-Il prototipo è in collaudo su Raspberry Pi 3 Model B con Raspberry Pi OS Lite a 32 bit (Debian 13 Trixie). Sono stati verificati l'avvio automatico del server e del player, il riavvio dell'hotspot, la modifica del PIN e il salvataggio della password Wi-Fi. L'uscita su un televisore fisico, il cambio di risoluzione HDMI e l'uso dell'APK 0.4 su un telefono reale attendono il collaudo.
+Il prototipo è in collaudo su Raspberry Pi 3 Model B con Raspberry Pi OS Lite a 32 bit (Debian 13 Trixie). Il player usa Cage Wayland e Chromium. Sono stati verificati l'avvio automatico, la riproduzione delle slide su un televisore Sony in Full HD senza puntatore e finestre di traduzione, il passaggio a HD e ritorno ad automatico, l'hotspot con un Samsung Galaxy S21, la modifica del PIN e il salvataggio della password Wi-Fi. La compatibilità con ulteriori schermi e telefoni rientra nel collaudo.
 
 L'immagine microSD pronta da scaricare in formato `.img.xz` sarà preparata dopo il collaudo. La [guida tecnica](guide/04-installazione-e-collaudo.md) descrive l'installazione in questa fase di sviluppo.
 
