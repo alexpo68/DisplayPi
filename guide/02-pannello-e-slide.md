@@ -5,7 +5,7 @@
 
 ### 1. Accedi al pannello
 
-Utilizza il telefono, il tablet o il computer collegato alla stessa rete di DisplayPi. Apri l'indirizzo di amministrazione indicato sul televisore e inserisci le tue credenziali.
+Utilizza il telefono, il tablet o il computer collegato alla rete Wi-Fi `DisplayPi`. Apri `http://192.168.4.1:4173/admin` e inserisci le tue credenziali. Il PIN iniziale è `1234` per l'utente `displaypi`. Puoi cambiare il PIN e la password Wi-Fi da **Impostazioni → Accesso e rete Wi-Fi**.
 
 Il pannello è organizzato in tre aree:
 
@@ -55,7 +55,7 @@ Controlla il risultato e premi **Usa contenuto** per inserirlo nella slide. Per 
 
 #### AI locale su Android
 
-Scarica l'app DisplayPi per Android dal collegamento presente nel pannello, installala e configura l'indirizzo del tuo Raspberry. Se Google Play Protect propone di analizzare l'APK, lascia completare la scansione prima dell'installazione.
+Scarica l'app DisplayPi per Android dal collegamento presente nel pannello e installala. Al primo avvio, l'app 0.4 propone l'indirizzo dell'hotspot e il PIN iniziale già compilati. Se Google Play Protect propone di analizzare l'APK, lascia completare la scansione prima dell'installazione.
 
 DisplayPi verifica automaticamente se Gemini Nano è disponibile sul telefono. Al primo utilizzo potrebbe essere necessario scaricare il modello. Se il dispositivo risulta incompatibile, viene proposta la modalità API.
 

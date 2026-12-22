@@ -9,6 +9,7 @@ import mimetypes
 import os
 import re
 import secrets
+import subprocess
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -27,6 +28,8 @@ FONTS = ["Arial", "Georgia", "Verdana", "Trebuchet MS", "Courier New"]
 PRIVATE_NETWORKS = tuple(ipaddress.IPv4Network(cidr) for cidr in (
     "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
 ))
+PIN_RE = re.compile(r"[0-9]{4,8}")
+WIFI_HELPER = Path("/usr/local/libexec/displaypi-change-wifi")
 
 
 def initial_state():
@@ -277,6 +280,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(self.store.public_providers())
         if path == "/api/player":
             return self.json(self.store.player or {})
+        if path == "/api/access":
+            enabled = getattr(self.server, "device_mode", False)
+            return self.json({"enabled": enabled, "ssid": "DisplayPi",
+                              "wifiAvailable": enabled and WIFI_HELPER.is_file()})
         if path == "/api/weather":
             query = parse_qs(urlparse(self.path).query)
             config = self.store.read("state.json", {})["weather"]
@@ -317,6 +324,30 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json({"error": "Origine non autorizzata."}, 403)
             path = urlparse(self.path).path
             data = self.read_json()
+            if path in ("/api/access/pin", "/api/access/wifi") and self.command == "POST":
+                if not getattr(self.server, "device_mode", False):
+                    return self.json({"error": "Impostazione disponibile sul Raspberry."}, 403)
+                with self.store.lock:
+                    current_pin = data.get("currentPin", "")
+                    if not isinstance(current_pin, str) or not PIN_RE.fullmatch(current_pin) or not hmac.compare_digest(current_pin, self.server.lan_pin):
+                        return self.json({"error": "PIN attuale non corretto."}, 400)
+                    if path == "/api/access/pin":
+                        new_pin = data.get("pin", "")
+                        if not isinstance(new_pin, str) or not PIN_RE.fullmatch(new_pin):
+                            raise ValueError("Il nuovo PIN deve contenere da 4 a 8 cifre.")
+                        self.store.write("access.json", {"pin": new_pin})
+                        self.server.lan_pin = new_pin
+                    else:
+                        password = data.get("password", "")
+                        if not isinstance(password, str) or not re.fullmatch(r"[ -~]{8,63}", password):
+                            raise ValueError("La password Wi-Fi deve contenere da 8 a 63 caratteri ASCII.")
+                        try:
+                            subprocess.run(["/usr/bin/sudo", "-n", str(WIFI_HELPER)],
+                                           input=password + "\n", text=True, capture_output=True,
+                                           timeout=15, check=True)
+                        except (OSError, subprocess.SubprocessError):
+                            return self.json({"error": "Impossibile aggiornare la rete Wi-Fi. Riprova."}, 503)
+                return self.json({"ok": True})
             if path == "/api/state" and self.command == "PUT":
                 state = validate_state(data)
                 with self.store.lock:
@@ -395,11 +426,12 @@ def main():
     args = parser.parse_args()
     if not ipaddress.ip_address(args.host).is_loopback:
         parser.error("Usa --lan-host per abilitare l'accesso dalla rete locale con PIN.")
-    device_pin = os.environ.get("DISPLAYPI_LAN_PIN", "")
-    if args.device and not re.fullmatch(r"[0-9]{6}", device_pin):
-        parser.error("L'installazione richiede DISPLAYPI_LAN_PIN di sei cifre.")
+    store = Store(args.data_dir)
+    device_pin = store.read("access.json", {}).get("pin", os.environ.get("DISPLAYPI_LAN_PIN", "1234")) if args.device else None
+    if args.device and (not isinstance(device_pin, str) or not PIN_RE.fullmatch(device_pin)):
+        parser.error("Il PIN del dispositivo deve contenere da 4 a 8 cifre.")
     server = ThreadingHTTPServer(("0.0.0.0" if args.device else args.host, args.port), Handler)
-    server.store = Store(args.data_dir)
+    server.store = store
     if args.device:
         server.device_mode = True
         server.lan_pin = device_pin
@@ -411,8 +443,8 @@ def main():
         lan_server = ThreadingHTTPServer((args.lan_host, args.port), Handler)
         lan_server.store = server.store
         lan_server.lan_pin = os.environ.get("DISPLAYPI_LAN_PIN") or f"{secrets.randbelow(900000) + 100000:06d}"
-        if not re.fullmatch(r"[0-9]{6}", lan_server.lan_pin):
-            parser.error("Il PIN locale deve essere composto da sei cifre.")
+        if not PIN_RE.fullmatch(lan_server.lan_pin):
+            parser.error("Il PIN locale deve contenere da 4 a 8 cifre.")
         threading.Thread(target=lan_server.serve_forever, daemon=True).start()
         print(f"Android: http://{args.lan_host}:{args.port}/admin — utente displaypi — PIN {lan_server.lan_pin}", flush=True)
     print(f"DisplayPi: http://{args.host}:{args.port}/admin", flush=True)

@@ -395,7 +395,50 @@ function screenSettings() {
   byId('weather-city').value=state.weather.city;byId('weather-lat').value=state.weather.latitude;
   byId('weather-lon').value=state.weather.longitude;byId('weather-search-results').hidden=true;
   byId('settings-dialog').showModal();
+  refreshAccessSettings();
 }
+const accessFields=['access-current-pin','access-pin','access-pin-confirm','access-wifi','access-wifi-confirm'];
+async function refreshAccessSettings(){
+  accessFields.forEach(id=>{byId(id).value='';});
+  byId('access-feedback').textContent='';
+  byId('access-settings').hidden=true;
+  try{
+    const access=await api('access');
+    byId('access-settings').hidden=!access.enabled;
+    byId('access-wifi-fields').hidden=!access.wifiAvailable;
+    byId('access-ssid').textContent=access.ssid;
+  }catch(_){/* Access settings are available only on the Raspberry. */}
+}
+async function saveAccess(kind){
+  const currentPin=byId('access-current-pin').value;
+  const value=byId(kind==='pin'?'access-pin':'access-wifi').value;
+  const confirmation=byId(kind==='pin'?'access-pin-confirm':'access-wifi-confirm').value;
+  const feedback=byId('access-feedback');
+  if(!/^[0-9]{4,8}$/.test(currentPin)){feedback.textContent='Inserisci il PIN attuale.';return;}
+  if(kind==='pin'?!/^[0-9]{4,8}$/.test(value):!/^[ -~]{8,63}$/.test(value)){
+    feedback.textContent=kind==='pin'?'Inserisci un PIN di 4–8 cifre.':'Inserisci una password di 8–63 caratteri ASCII.';return;
+  }
+  if(value!==confirmation){feedback.textContent='Le credenziali inserite non coincidono.';return;}
+  const buttons=[byId('access-save-pin'),byId('access-save-wifi')];
+  buttons.forEach(button=>{button.disabled=true;});
+  feedback.textContent='Salvataggio in corso…';
+  try{
+    await api('access/'+kind,'POST',{currentPin,[kind==='pin'?'pin':'password']:value});
+    accessFields.forEach(id=>{byId(id).value='';});
+    if(kind==='pin'){
+      feedback.textContent='PIN aggiornato. Accedi nuovamente con il nuovo PIN.';
+      // Preserve the draft before authentication is renewed.
+      persistDraft();
+      setTimeout(()=>window.location.reload(),1000);
+      return;
+    }
+    feedback.textContent='Password Wi-Fi aggiornata. Ricollegati a DisplayPi con la nuova password.';
+  }catch(error){feedback.textContent=error.message;}
+  buttons.forEach(button=>{button.disabled=false;});
+}
+byId('access-save-pin').addEventListener('click',()=>saveAccess('pin'));
+byId('access-save-wifi').addEventListener('click',()=>saveAccess('wifi'));
+byId('settings-dialog').addEventListener('close',()=>accessFields.forEach(id=>{byId(id).value='';}));
 byId('screen-preset').addEventListener('change',()=>{
   const preset=byId('screen-preset').value;
   if(preset!=='custom'){const [w,h]=preset.split('x');byId('screen-width').value=w;byId('screen-height').value=h;}

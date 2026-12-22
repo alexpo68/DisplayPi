@@ -42,7 +42,7 @@ La prova usa l'API pubblica Open-Meteo senza chiave. Il piano gratuito è riserv
 
 La prima installazione è stata eseguita su Raspberry Pi OS Lite a 32 bit (Debian 13 Trixie). I componenti grafici sono Chromium, Xorg e il gestore finestre minimale Matchbox. Il server Python e il player vengono avviati dai [servizi systemd](raspberry/), con il codice in `/opt/displaypi` e i contenuti in `/var/lib/displaypi`.
 
-La modalità `--device` consente di accedere dalle reti IPv4 private utilizzando il PIN persistente configurato nel file di sistema `/etc/displaypi/server.env`. Il player sullo stesso Raspberry utilizza l'indirizzo locale. L'hotspot di installazione ha indirizzo `192.168.4.1`; il pannello risponde sulla porta 4173 anche quando manca la rete Ethernet.
+La modalità `--device` consente di accedere dalle reti IPv4 private utilizzando un PIN persistente. Al primo accesso la rete Wi-Fi si chiama `DisplayPi`, la password è `12345678`, l'utente è `displaypi` e il PIN è `1234`. Da **Impostazioni → Accesso e rete Wi-Fi** si possono modificare il PIN e la password dopo l'autenticazione. Il PIN personalizzato viene conservato nella directory dati. Il comando dedicato in `raspberry/change_wifi.py`, installato con la regola sudo specifica, aggiorna soltanto il profilo hotspot `DisplayPi` di NetworkManager. Il player sullo stesso Raspberry utilizza l'indirizzo locale. L'hotspot ha indirizzo `192.168.4.1`; il pannello risponde sulla porta 4173 anche quando manca la rete Ethernet.
 
 Il riavvio del server, del player a schermo intero e dell'hotspot è stato verificato sul Pi 3 con l'uscita HDMI scollegata. Il riconoscimento automatico delle risoluzioni dei televisori e la selezione manuale dal pannello richiedono il collaudo con un display reale.
 
@@ -55,7 +55,7 @@ In **Crea con AI** seleziona il contenuto e la modalità AI. DisplayPi verifica 
 
 La funzione **Importa un risultato esistente** conserva la possibilità di incollare testo o caricare immagini. L'app Android continua a ricevere eventuali contenuti condivisi attraverso Android.
 
-L'APK Android 0.3 si scarica da `/android`. È compatibile con Android 8 o successivi; l'AI locale richiede inoltre un dispositivo supportato da Gemini Nano. La disponibilità viene verificata in esecuzione. Il pannello web rimane utilizzabile anche da dispositivi privi di Gemini Nano.
+L'APK Android 0.4 si scarica da `/android`. È compatibile con Android 8 o successivi; l'AI locale richiede inoltre un dispositivo supportato da Gemini Nano. La disponibilità viene verificata in esecuzione. Il pannello web rimane utilizzabile anche da dispositivi privi di Gemini Nano.
 
 Per provare direttamente da uno smartphone sulla stessa rete Wi-Fi, avvia il server usando l'indirizzo IPv4 privato del Mac:
 

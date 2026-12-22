@@ -77,6 +77,19 @@
       <label>Uscita HDMI (profilo Raspberry)<select id="screen-hdmi"><option value="auto">Automatica (consigliata)</option><option value="1280x720">HD 1280 × 720</option><option value="1920x1080">Full HD 1920 × 1080</option></select></label>
       <p class="hint">Il profilo HDMI sarà applicabile sul Raspberry. La vista locale usa le dimensioni della finestra.</p>
       <label class="color-label">Sfondo slide selezionata<input id="screen-bg" type="color"></label>
+      <section id="access-settings" class="weather-settings" aria-label="Accesso e rete Wi-Fi" hidden>
+        <h3>Accesso e rete Wi-Fi</h3>
+        <p class="hint">Rete Wi-Fi <strong id="access-ssid">DisplayPi</strong>. Inserisci il PIN attuale per modificare le credenziali.</p>
+        <label>PIN attuale<input id="access-current-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8"></label>
+        <div class="two-col"><label>Nuovo PIN<input id="access-pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="4–8 cifre"></label><label>Conferma PIN<input id="access-pin-confirm" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></label></div>
+        <button id="access-save-pin" type="button" class="button secondary">Salva nuovo PIN</button>
+        <div id="access-wifi-fields" class="weather-settings" hidden>
+          <div class="two-col"><label>Nuova password Wi-Fi<input id="access-wifi" type="password" autocomplete="new-password" minlength="8" maxlength="63"></label><label>Conferma password<input id="access-wifi-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="63"></label></div>
+          <p class="hint">Da 8 a 63 caratteri. Dopo il cambio dovrai ricollegarti alla rete con la nuova password.</p>
+          <button id="access-save-wifi" type="button" class="button secondary">Salva password Wi-Fi</button>
+        </div>
+        <p id="access-feedback" class="hint" role="status" aria-live="polite"></p>
+      </section>
       <section class="weather-settings" aria-label="Impostazioni meteo">
         <h3>Meteo</h3>
         <div class="weather-search-row"><label>Località<input id="weather-city" maxlength="100" placeholder="Roma"></label><button id="weather-search" type="button" class="button secondary">Cerca</button></div>

@@ -44,6 +44,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class MainActivity extends Activity {
     private static final int PICK_FILE = 401;
     private static final int IMAGE_LIMIT = 16 * 1024 * 1024;
+    private static final String DEFAULT_ADDRESS = "http://192.168.4.1:4173/admin";
+    private static final String DEFAULT_PIN = "1234";
     private WebView web;
     private LocalAi localAi;
     private volatile String address = "";
@@ -71,6 +73,7 @@ public final class MainActivity extends Activity {
         }));
         prefs = getSharedPreferences("displaypi", MODE_PRIVATE);
         address = prefs.getString("address", "");
+        if (DEFAULT_ADDRESS.equals(address) && prefs.getBoolean("initialPin", true)) pin = DEFAULT_PIN;
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -138,10 +141,11 @@ public final class MainActivity extends Activity {
                     EditText input = new EditText(MainActivity.this);
                     input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
                     new AlertDialog.Builder(MainActivity.this).setTitle("PIN DisplayPi")
-                        .setMessage("Inserisci il PIN della rete locale.")
+                        .setMessage("Inserisci il PIN di amministrazione (1234 al primo accesso).")
                         .setView(input)
                         .setPositiveButton("Accedi", (dialog, which) -> {
                             pin = input.getText().toString();
+                            prefs.edit().putBoolean("initialPin", DEFAULT_PIN.equals(pin)).apply();
                             pinAttempted = true;
                             handler.proceed("displaypi", pin);
                         }).setNegativeButton("Annulla", (dialog, which) -> handler.cancel())
@@ -193,15 +197,16 @@ public final class MainActivity extends Activity {
         url.setSingleLine(true);
         url.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         url.setHint("http://indirizzo:4173/admin");
-        url.setText(address);
+        url.setText(address.isEmpty() ? DEFAULT_ADDRESS : address);
         fields.addView(url);
         EditText password = new EditText(this);
         password.setSingleLine(true);
-        password.setHint("PIN locale (se richiesto)");
+        password.setHint("PIN amministratore");
         password.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        if (address.isEmpty()) password.setText(DEFAULT_PIN);
         fields.addView(password);
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Collega DisplayPi")
-            .setMessage("Inserisci l'indirizzo del server DisplayPi nella stessa rete Wi-Fi.")
+            .setMessage("Collegati alla rete Wi-Fi DisplayPi. Al primo accesso l'indirizzo e il PIN sono già compilati.")
             .setView(fields).setPositiveButton("Collega", null)
             .setNegativeButton("Annulla", null).create();
         dialog.setOnShowListener(v -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {
@@ -214,7 +219,7 @@ public final class MainActivity extends Activity {
             address = uri.getScheme() + "://" + uri.getEncodedAuthority() + "/admin";
             pin = password.getText().toString();
             pinAttempted = false;
-            prefs.edit().putString("address", address).apply();
+            prefs.edit().putString("address", address).putBoolean("initialPin", DEFAULT_PIN.equals(pin)).apply();
             web.loadUrl(address);
             dialog.dismiss();
         }));

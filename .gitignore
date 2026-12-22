@@ -12,6 +12,7 @@ __pycache__/
 /assets/
 state.json
 providers.json
+access.json
 weather-cache.json
 *.img
 *.img.xz

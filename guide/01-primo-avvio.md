@@ -18,10 +18,10 @@ DisplayPi si avvia automaticamente. Attendi che sul televisore compaia la slide 
 
 Apri le impostazioni Wi-Fi del dispositivo con cui desideri amministrare DisplayPi.
 
-1. Seleziona la rete Wi-Fi fornita con il dispositivo (ad esempio `DisplayPi-XXXX`).
-2. Inserisci la password Wi-Fi fornita con il dispositivo.
+1. Seleziona la rete Wi-Fi `DisplayPi`.
+2. Al primo accesso inserisci la password Wi-Fi `12345678`.
 3. Apri il browser e digita `http://192.168.4.1:4173/admin`.
-4. Accedi con il nome utente e il codice iniziale forniti per il tuo DisplayPi.
+4. Accedi con l'utente `displaypi` e il PIN iniziale `1234`. Nell'app Android 0.4 l'indirizzo e il PIN di primo accesso sono già compilati.
 
 L'hotspot locale permette di amministrare DisplayPi anche in assenza di una rete Internet. Se il telefono segnala che questa rete non dispone di Internet, mantenere la connessione per continuare la configurazione.
 
@@ -29,12 +29,14 @@ L'hotspot locale permette di amministrare DisplayPi anche in assenza di una rete
 
 | Impostazione | Cosa scegliere |
 |---|---|
-| Credenziali | Usa l'utente `displaypi` e il PIN fornito con il dispositivo. |
+| Credenziali | In **Impostazioni → Accesso e rete Wi-Fi** puoi cambiare il PIN e la password Wi-Fi. Inserisci il PIN attuale, scegli il nuovo codice e confermalo. |
 | Rete | Usa l'hotspot locale oppure collega DisplayPi al router tramite Ethernet. |
 | Schermo | Seleziona l'adattamento automatico e il formato delle slide in Impostazioni. |
 | Meteo | Seleziona la località da visualizzare, se utilizzi il riquadro meteo. |
 
-Per raggiungere DisplayPi attraverso la rete Ethernet della struttura, collega anche il telefono o il computer alla stessa rete. Usa l'indirizzo IP assegnato al Raspberry seguito da `:4173/admin`. La configurazione di una rete Wi-Fi esterna, del paese, del fuso orario e delle credenziali personalizzate rimane una procedura di installazione del sistema.
+Il PIN personalizzato può contenere da 4 a 8 cifre. La password Wi-Fi richiede da 8 a 63 caratteri ASCII. Dopo aver modificato il PIN, accedi nuovamente al pannello. Dopo aver modificato la password Wi-Fi, riconnetti il telefono alla rete DisplayPi con la nuova password.
+
+Per raggiungere DisplayPi attraverso la rete Ethernet della struttura, collega anche il telefono o il computer alla stessa rete. Usa l'indirizzo IP assegnato al Raspberry seguito da `:4173/admin`. La configurazione di una rete Wi-Fi esterna, del paese e del fuso orario rimane una procedura di installazione del sistema.
 
 ### 4. Controlla la visualizzazione
 

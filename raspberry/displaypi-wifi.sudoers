@@ -1,0 +1,1 @@
+displaypi ALL=(root) NOPASSWD: /usr/local/libexec/displaypi-change-wifi ""
