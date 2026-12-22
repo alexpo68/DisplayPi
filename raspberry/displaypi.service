@@ -1,0 +1,17 @@
+[Unit]
+Description=DisplayPi local server
+After=network.target
+
+[Service]
+User=displaypi
+Group=displaypi
+WorkingDirectory=/opt/displaypi
+StateDirectory=displaypi
+EnvironmentFile=/etc/displaypi/server.env
+ExecStart=/usr/bin/python3 -B /opt/displaypi/server.py --device --data-dir /var/lib/displaypi
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

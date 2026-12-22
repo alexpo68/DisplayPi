@@ -1,0 +1,23 @@
+[Unit]
+Description=DisplayPi HDMI kiosk
+Requires=displaypi.service
+After=displaypi.service systemd-user-sessions.service
+
+[Service]
+User=displaypi
+Group=displaypi
+PAMName=login
+TTYPath=/dev/tty7
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+ExecStartPre=+/usr/bin/chvt 7
+ExecStart=/usr/bin/xinit /usr/bin/python3 -B /opt/displaypi/raspberry/kiosk.py -- :0 vt7 -keeptty -nocursor -nolisten tcp
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

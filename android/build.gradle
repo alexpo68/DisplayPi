@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'it.displaypi.bridge'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'it.displaypi.bridge'
+        minSdk 26
+        targetSdk 34
+        versionCode 2
+        versionName '0.3'
+    }
+
+    signingConfigs {
+        localTest {
+            storeFile file(System.getenv('DISPLAYPI_ANDROID_KEYSTORE') ?: '/dev/null')
+            storePassword 'android'
+            keyAlias 'displaypi-test'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.localTest
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'com.google.mlkit:genai-prompt:1.0.0'
+}

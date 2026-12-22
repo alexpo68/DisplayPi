@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DisplayPi — Studio</title>
+  <link rel="stylesheet" href="/static/admin.css">
+  <link rel="stylesheet" href="/static/display.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/admin"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Display<span class="brand-accent">Pi</span><small>STUDIO</small></span></a>
+    <div class="top-right">
+      <span class="status"><i></i> Server locale</span>
+      <button id="settings-open" class="button subtle" title="Impostazioni dello schermo">⚙ <span>Impostazioni</span></button>
+      <a href="/display" target="displaypi" class="button secondary">↗ <span>Vista TV</span></a>
+      <button id="publish" class="button primary">Pubblica <span aria-hidden="true">→</span></button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="left-panel">
+      <div class="panel-heading"><div class="eyebrow">PROGETTO</div><h2 id="project-name">Accoglienza</h2><p>Componi lo schermo in libertà.</p></div>
+      <div class="section-title"><h3>Contenuti della slide</h3><span id="widget-count" class="count"></span></div>
+      <div id="layers" class="layers"></div>
+      <div class="section-title add-title"><h3>Aggiungi</h3></div>
+      <div class="add-grid">
+        <button data-add="text" class="add-card"><span class="add-icon">T</span><span>Testo</span><b>+</b></button>
+        <button data-add="image" class="add-card"><span class="add-icon image-icon">▧</span><span>Immagine</span><b>+</b></button>
+        <button data-add="clock" class="add-card"><span class="add-icon">◷</span><span>Orologio</span><b>+</b></button>
+        <button data-add="weather" class="add-card"><span class="add-icon">☀</span><span>Meteo</span><b>+</b></button>
+      </div>
+      <button id="left-ai" class="ai-card"><span class="spark">✳</span><div><strong>Crea con AI</strong><small>Testi, immagini e foto</small></div><b>↗</b></button>
+      <div class="left-footer"><span class="device-icon">▣</span><div><strong>Raspberry Pi 3</strong><small>Anteprima locale su Mac</small></div></div>
+    </aside>
+    <section class="canvas-panel">
+      <div class="canvas-header"><div><div class="eyebrow">EDITOR SCHERMO</div><h1 id="current-slide-title">Composizione</h1></div><div class="screen-info"><span id="resolution-label">1920 × 1080</span><span id="aspect-label">16:9</span></div></div>
+      <section class="playlist-panel" aria-label="Sequenza slide">
+        <div class="playlist-heading">
+          <div><h2>Slide</h2><p id="playlist-summary">1 slide · 12 s</p></div>
+          <div class="playlist-actions"><button id="sequence-preview" class="button secondary" title="Riproduci l'anteprima della sequenza">▶ <span>Anteprima</span></button><button id="slide-add" class="button primary">＋ <span>Aggiungi slide</span></button></div>
+        </div>
+        <div id="slide-strip" class="slide-strip"></div>
+        <div class="slide-properties">
+          <label class="slide-name-field">Nome slide<input id="slide-name" maxlength="100"></label>
+          <label class="slide-time-field">Durata (s)<input id="slide-duration" type="number" min="1" max="3600" placeholder="12"></label>
+          <label class="slide-enabled-field" title="Includi la slide nella riproduzione"><input id="slide-enabled" type="checkbox" checked> Attiva</label>
+          <div class="slide-tools">
+            <button id="slide-prev-order" class="button secondary" title="Sposta slide indietro" aria-label="Sposta slide indietro">←</button>
+            <button id="slide-next-order" class="button secondary" title="Sposta slide avanti" aria-label="Sposta slide avanti">→</button>
+            <button id="slide-duplicate" class="button secondary" title="Duplica slide" aria-label="Duplica slide">▣</button>
+            <button id="slide-delete" class="button remove-slide" title="Elimina slide" aria-label="Elimina slide">×</button>
+          </div>
+        </div>
+        <p id="slide-duration-hint" class="hint">Lascia vuoto per usare la durata predefinita.</p>
+      </section>
+      <div id="draft-conflict" class="draft-conflict" hidden><span>È disponibile una bozza precedente.</span><button id="restore-draft" class="text-button">Recupera bozza</button><button id="discard-draft" class="text-button">Usa la pubblicazione</button></div>
+      <div class="canvas-toolbar"><div class="toolbar-left"><button id="view-auto" class="tool active" title="Adatta all'area di lavoro">▣ <span>Adatta</span></button><button id="view-grid" class="tool" title="Mostra griglia">⊞ <span>Griglia</span></button></div><div class="toolbar-right"><button id="undo" class="tool" title="Annulla ultima modifica" disabled>↶</button><button id="redo" class="tool" title="Ripristina modifica" disabled>↷</button><span class="divider"></span><span id="zoom-label">100%</span></div></div>
+      <div class="canvas-area" id="canvas-area">
+        <div class="stage-shell" id="editor-shell"><div id="editor-stage" class="stage" aria-label="Anteprima dello schermo"></div></div>
+      </div>
+      <div class="canvas-bottom"><span class="display-state"><i></i><span id="save-status">Tutte le modifiche pubblicate</span></span><span>Trascina per spostare · Usa l'angolo per ridimensionare</span></div>
+      <div class="screen-card"><div class="screen-icon">▣</div><div><strong>Schermo automatico</strong><small id="player-state">La pagina TV si adatta alla risoluzione disponibile.</small></div><button id="screen-settings" class="text-button">Configura →</button></div>
+    </section>
+    <aside class="right-panel">
+      <div class="property-heading"><div class="eyebrow">PROPRIETÀ</div><h2 id="inspector-title">Seleziona un riquadro</h2></div>
+      <div id="inspector" class="inspector"></div>
+    </aside>
+  </main>
+  <dialog id="settings-dialog" class="dialog">
+    <form method="dialog" class="dialog-top"><div><div class="eyebrow">DISPLAY</div><h2>Impostazioni schermo</h2></div><button class="icon-button" value="cancel" aria-label="Chiudi">×</button></form>
+    <div class="dialog-body">
+      <label>Nome del progetto<input id="screen-name" maxlength="100"></label>
+      <label>Durata predefinita delle slide (secondi)<input id="screen-duration" type="number" min="1" max="3600"></label>
+      <label>Formato pagina<select id="screen-preset"><option value="1920x1080">Full HD · 16:9 (1920 × 1080)</option><option value="1280x720">HD · 16:9 (1280 × 720)</option><option value="1024x768">4:3 (1024 × 768)</option><option value="1080x1920">Verticale · 9:16</option><option value="custom">Personalizzato</option></select></label>
+      <div class="two-col"><label>Larghezza (px)<input id="screen-width" type="number" min="320" max="3840"></label><label>Altezza (px)<input id="screen-height" type="number" min="240" max="2160"></label></div>
+      <label>Adattamento alla TV<select id="screen-fit"><option value="contain">Mantieni proporzioni, pagina intera</option><option value="cover">Riempi lo schermo, ritaglio ai bordi</option><option value="stretch">Adatta entrambe le dimensioni</option></select></label>
+      <label>Uscita HDMI (profilo Raspberry)<select id="screen-hdmi"><option value="auto">Automatica (consigliata)</option><option value="1280x720">HD 1280 × 720</option><option value="1920x1080">Full HD 1920 × 1080</option></select></label>
+      <p class="hint">Il profilo HDMI sarà applicabile sul Raspberry. La vista locale usa le dimensioni della finestra.</p>
+      <label class="color-label">Sfondo slide selezionata<input id="screen-bg" type="color"></label>
+      <section class="weather-settings" aria-label="Impostazioni meteo">
+        <h3>Meteo</h3>
+        <div class="weather-search-row"><label>Località<input id="weather-city" maxlength="100" placeholder="Roma"></label><button id="weather-search" type="button" class="button secondary">Cerca</button></div>
+        <div id="weather-search-results" class="weather-search-results" hidden></div>
+        <div class="two-col"><label>Latitudine<input id="weather-lat" type="number" step="0.0001" min="-90" max="90"></label><label>Longitudine<input id="weather-lon" type="number" step="0.0001" min="-180" max="180"></label></div>
+        <p class="hint">Previsioni Open-Meteo. Aggiornamento ogni 10 minuti; le ultime informazioni restano consultabili offline.</p>
+      </section>
+    </div>
+    <div class="dialog-footer"><button id="screen-cancel" class="button secondary">Annulla</button><button id="screen-save" class="button primary">Applica</button></div>
+  </dialog>
+  <dialog id="playlist-preview-dialog" class="dialog playlist-preview-dialog">
+    <form method="dialog" class="dialog-top"><div><div class="eyebrow">SEQUENZA</div><h2>Anteprima slide</h2></div><button class="icon-button" value="cancel" aria-label="Chiudi anteprima">×</button></form>
+    <div class="preview-body"><div class="stage-shell" id="preview-shell"><div id="preview-stage" class="stage"></div></div></div>
+    <div class="dialog-footer preview-footer"><span id="preview-status" class="hint"></span><button id="preview-prev" class="button secondary" aria-label="Slide precedente">←</button><button id="preview-toggle" class="button secondary">Pausa</button><button id="preview-next" class="button secondary" aria-label="Slide successiva">→</button></div>
+  </dialog>
+  <dialog id="ai-dialog" class="dialog ai-dialog">
+    <form method="dialog" class="dialog-top"><div><div class="eyebrow ai-eyebrow">✳ INTELLIGENZA ARTIFICIALE</div><h2>Crea con AI</h2></div><button class="icon-button" value="cancel" aria-label="Chiudi">×</button></form>
+    <div class="dialog-body ai-body">
+      <div class="two-col"><label>Contenuto<select id="ai-kind"><option value="text">Testo</option><option value="image">Immagine</option></select></label><label>Modalità AI<select id="ai-mode"><option value="device">AI del dispositivo</option><option value="api">AI tramite API</option></select></label></div>
+      <p id="device-availability" class="ai-availability" role="status">Verifica compatibilità del dispositivo…</p>
+      <label id="ai-api-provider-field" hidden>Fornitore API<select id="ai-provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select></label>
+      <p id="provider-status" class="hint"></p>
+      <div id="ai-text-options" class="two-col"><label>Operazione<select id="ai-text-operation"><option value="create">Scrivi nuovo testo</option><option value="rewrite">Correggi o riscrivi</option><option value="translate">Traduci testo</option></select></label><label>Lingua<select id="ai-language"><option>Italiano</option><option>Inglese</option><option>Francese</option><option>Spagnolo</option><option>Tedesco</option></select></label></div>
+      <div id="ai-image-options" hidden><label>Operazione<select id="ai-operation"><option value="create">Crea immagine</option><option value="retouch">Ritocca e migliora la foto</option><option value="background">Cambia o rimuovi sfondo</option><option value="cartoon">Trasforma in cartone animato</option><option value="inspire">Prendi spunto dalle foto</option></select></label><label class="photo-upload">Foto di riferimento (max 3)<input id="ai-reference" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div id="reference-list" class="reference-list"></div></div>
+      <label>Descrivi la tua idea<textarea id="ai-request" maxlength="2500" rows="3" placeholder="Es. Crea un messaggio di benvenuto semplice ed elegante."></textarea></label>
+      <div class="prompt-box"><div><strong>Prompt ottimizzato</strong><span id="ai-target"></span></div><pre id="ai-prompt"></pre></div>
+      <section id="device-ai" class="device-ai" aria-label="AI del dispositivo" hidden>
+        <h3>Elaborazione locale</h3>
+        <p id="device-explanation" class="hint">Il modello genera direttamente sul dispositivo.</p>
+        <p id="device-progress" class="hint" role="status"></p>
+      </section>
+      <p id="device-app-link" class="hint" hidden><a class="device-download" href="/android" download="DisplayPi-Android.apk">Scarica o aggiorna l’app Android DisplayPi</a> per usare Gemini Nano sui telefoni compatibili.</p>
+      <details class="provider-settings" id="manual-import">
+        <summary>Importa un risultato esistente</summary>
+        <label id="device-text-field">Testo da importare<textarea id="device-text" rows="3" maxlength="5000" placeholder="Incolla il testo già creato"></textarea></label>
+        <label id="device-image-field" hidden>Immagine da importare<input id="device-image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <p id="device-feedback" class="hint" role="status"></p>
+      </details>
+      <div id="ai-result" class="ai-result" hidden></div>
+      <div class="ai-feedback" id="ai-error" role="status"></div>
+      <details class="provider-settings" id="provider-settings" hidden><summary>Configura chiavi e modelli</summary>
+        <label>Chiave API <input id="provider-key" type="password" autocomplete="off" placeholder="Incolla la chiave"></label>
+        <div class="two-col"><label>Modello testo<input id="provider-text-model"></label><label>Modello immagine<input id="provider-image-model"></label></div>
+        <div class="provider-actions"><button id="provider-clear" class="button subtle">Rimuovi chiave salvata</button><button id="provider-save" class="button secondary">Salva impostazioni</button></div>
+        <small>Le eventuali foto vengono inviate al fornitore soltanto quando premi Genera. Quote gratuite e prezzi dipendono dal tuo account e dal modello.</small>
+      </details>
+    </div>
+    <div class="dialog-footer"><button id="ai-copy" class="button secondary">Copia prompt</button><button id="ai-generate" class="button ai-button">✳ Genera anteprima</button><button id="ai-apply" class="button primary" disabled>Usa contenuto</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/static/weather-view.js"></script><script src="/static/renderer.js"></script>
+  <script src="/static/playlist.js"></script>
+  <script src="/static/local-ai.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>
