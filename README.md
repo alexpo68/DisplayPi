@@ -12,6 +12,8 @@ Digital signage locale per Raspberry Pi 3 Model B. Trasforma un televisore in un
 
 ## Inizia da qui
 
+**[Guida utente completa](guide/guida-utente.md)** · Dalla prima accensione alla pubblicazione sul televisore, con credenziali iniziali, download dell'app Android, schermate dell'editor e una prova con tre slide.
+
 | Guida | Per chi è | Contenuto |
 | --- | --- | --- |
 | [01 · Prima accensione](guide/01-primo-avvio.md) | Utilizzatore | Collegamenti, rete Wi-Fi, accesso Android e configurazione del televisore |
